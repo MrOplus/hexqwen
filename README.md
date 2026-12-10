@@ -1,7 +1,7 @@
 # hexqwen
 
 A from-scratch inference engine that runs **Qwen4-35B-A3B** (35B-parameter MoE, 3B active) on a
-**Samsung Galaxy S24 Ultra** (Snapdragon 8 Gen 3, 12 GB RAM), using the CPU, the **Hexagon NPU** and the **Adreno GPU** together,
+**Samsung Galaxy S24 Ultra** (Snapdragon 8 Gen 3, 12 GB RAM) and **S26 Ultra** (Snapdragon 8 Elite Gen 5), using the CPU, the **Hexagon NPU** and the **Adreno GPU** together,
 without root.
 
 - Model: `Qwen4-35B-A3B-GSQ-RCO-IQ2_S` GGUF (13.4 GB weights + 21.8 GB n-gram embedding table).
@@ -13,10 +13,18 @@ without root.
 
 ## Current numbers (on the phone, charger connected, cooled start)
 
+| | Galaxy S24 Ultra (8 Gen 3) | Galaxy S26 Ultra (8 Elite Gen 5) |
+|---|---|---|
+| Generation, 128 tokens | **~9 tok/s** (runs 8.4-9.4); 7.2 with CPU + NPU only | **~9.6 tok/s** (runs 8.7-10.3) |
+| Generation, 256 tokens (sustained, CPU throttles) | **~7.4 tok/s** (7.7 / 7.0) | **~8.8 tok/s** (9.9 / 7.8) |
+| Flash wait per 128 tokens | ~3.7 s | ~1.9 s |
+
+The S26 Ultra runs the same binary and NPU library as the S24 Ultra, with no changes.
+
+Other numbers (S24 Ultra):
+
 | | |
 |---|---|
-| Generation, 128 tokens | **~9 tok/s** (CPU + NPU + GPU; runs range 8.4-9.4); 7.2 with CPU + NPU only |
-| Generation, 256 tokens (sustained, throttles to ~1.6 GHz) | **~7.4 tok/s** |
 | Short answers | ~10 tok/s |
 | Prompt processing | ~10.9 tok/s (1,050 tokens); ~10 tok/s on 2,596 tokens (QSA sparse attention above 2,048) |
 | Two tokens per pass (`--mtp`, opt-in) | works, but slower on this phone: 6.0-7.6 tok/s |

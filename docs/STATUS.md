@@ -11,6 +11,8 @@ with our own engine using **all three compute units**: CPU, Hexagon NPU and Adre
 - **Two tokens per pass** (`--mtp`, the model's MTP draft layer with verification): implemented and
   token-identical to normal decoding on the PC reference build, but slower on the phone (6.0-7.6 vs
   8.4 tok/s) because two consecutive tokens share only ~25% of their experts. Opt-in.
+- **Galaxy S26 Ultra** (Snapdragon 8 Elite Gen 5): same binary and NPU library, no changes: ~9.6 tok/s
+  (128 tokens, runs 8.7-10.3), ~8.8 sustained (9.9 / 7.8); flash waits about half of the S24's.
 - **Prompt reading:** ~10.9 tok/s (1,050-token prompt in 96 s).
 - **Context:** default 4,096 (`-c N`); fp16 KV cache, 20 KB per token (32K = 650 MB, 64K = 1.3 GB);
   above 2,048 tokens the model's QSA sparse attention is used (top 512 blocks of 4 cells, as in
