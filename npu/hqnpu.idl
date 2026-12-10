@@ -1,0 +1,29 @@
+// FastRPC interface between the hexqwen host engine (ARM) and its NPU (cDSP) module.
+#ifndef HQNPU_IDL
+#define HQNPU_IDL
+
+#include "AEEStdDef.idl"
+#include "remote.idl"
+
+interface hqnpu : remote_handle64 {
+    // hardware threads, HVX units, VTCM bytes, Hexagon arch (e.g. 0x75)
+    AEEResult hwinfo(rout uint32 n_threads, rout uint32 n_hvx, rout uint64 vtcm_size, rout uint32 arch);
+    // power up HVX/HMX at max clocks, DCVS off
+    AEEResult power_on();
+    // read the buffer `iters` times with n_threads HVX threads; returns wall time and a checksum
+    AEEResult bench_read(in sequence<uint8> buf, in uint32 n_threads, in uint32 iters, rout uint64 usecs, rout uint32 checksum);
+    // stream the buffer DDR -> VTCM with the DMA engine of n_threads HW threads (chunk bytes, depth in flight)
+    // map a host rpcmem buffer (by fd) into the NPU once; returns a slot id for later calls
+    AEEResult map_fd(in uint32 fd, in uint64 size, rout uint32 slot);
+    // y = W x for a Q8_0 matrix repacked into 32x32 tiles ("q8t") at offset in a mapped slot.
+    // xq = n_in int8 values followed by n_in/32 float block scales. n_out padded to 32.
+    AEEResult matvec_q8t(in uint32 slot, in uint32 offset, in uint32 n_in, in uint32 n_out, in sequence<uint8> xq, rout sequence<float> y, rout uint64 usecs);
+    // generic tiled matvec: kind = HQ_TILE_*; xq = n_in int8 | n_in/32 fp32 scales | n_in/32 fp32 block sums
+    AEEResult matvec_tiles(in uint32 slot, in uint32 offset, in uint32 kind, in uint32 n_in, in uint32 n_out, in sequence<uint8> xq, rout sequence<float> y, rout uint64 usecs);
+    // start / stop the dspqueue service thread (packets: see npu/hq_proto.h)
+    AEEResult start(in uint64 queue_id);
+    AEEResult stop();
+    AEEResult bench_dma(in sequence<uint8> buf, in uint32 n_threads, in uint32 chunk, in uint32 depth, in uint32 iters, rout uint64 usecs);
+};
+
+#endif

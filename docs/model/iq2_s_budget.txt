@@ -1,0 +1,35 @@
+﻿arch=qwen4exp layers=41 (mtp=1) experts=8/256
+total tensor bytes in this shard: 13.38 GB
+
+  dense_other         1.44 GB
+  lm_head             0.35 GB
+  token_embd          1.02 GB
+  experts_routed     10.08 GB
+  mtp_layer           0.49 GB
+
+per-token reads (decode, no cache):
+  dense_other + lm_head       1.793 GB
+  routed experts (8/256)      0.315 GB
+  avg bytes per (layer,expert): 0.98 MB
+
+resident plan (token_embd streamed by row, MTP skipped):
+  must-resident dense+lm_head: 1.79 GB
+  RAM 5 GB -> expert cache  2.61 GB =  25.9% of experts
+  RAM 6 GB -> expert cache  3.61 GB =  35.8% of experts
+  RAM 7 GB -> expert cache  4.61 GB =  45.7% of experts
+
+bytes by quant type:
+  IQ3_S      3.46 GB
+  IQ2_XXS    2.28 GB
+  IQ2_XS     2.17 GB
+  IQ2_S      1.29 GB
+  BF16       1.15 GB
+  Q4_K       0.63 GB
+  Q5_K       0.57 GB
+  Q8_0       0.49 GB
+  IQ1_M      0.35 GB
+  IQ4_XS     0.35 GB
+  IQ1_S      0.31 GB
+  IQ3_XXS    0.21 GB
+  F32        0.09 GB
+  Q6_K       0.01 GB

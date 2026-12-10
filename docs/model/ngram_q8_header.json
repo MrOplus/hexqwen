@@ -1,0 +1,20 @@
+{
+ "version": 3,
+ "kv": {
+  "split.no": 1,
+  "split.count": 2,
+  "split.tensors.count": 912
+ },
+ "tensors": [
+  {
+   "name": "per_layer_token_embd.weight",
+   "dims": [
+    128,
+    160003584
+   ],
+   "type": "Q8_0",
+   "offset": 0
+  }
+ ],
+ "data_start": 192
+}

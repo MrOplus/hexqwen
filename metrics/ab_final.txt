@@ -1,0 +1,45 @@
+== default-128 (waited 0s, cap 3340800, skin 37)
+gen: 128 tokens in 15.04 s (8.44 tok/s)
+experts: hit 92.7% (38431/41463), read 11.20 GB, wait 2.69 s, evictions 8744, cache 2.95/2.95 GB
+expert misses: 3786; per miss: queued 2.964 ms, reading 1.364 ms; per wait: resume after data ready 0.092 ms (1716 waits); alloc+evict total 0.18 s
+speculative loads: 8672 issued, 3723 used by the next layer (42.9%)
+profile (131 tokens, ms/token): hc_mix 19.0 deltanet 18.1 attention 6.6 moe_router+shexp 2.1 experts 63.0 ple 3.8 head 7.4 | total 120.1
+gpu experts: 57.2% of routed experts ran on the GPU (share now 0.60, fixed), CPU waited 1.6 ms/token for it
+npu: DSP busy 10.7 ms/token in blocking calls (host saw 12.5), 16.3 ms/token in async packets
+   after: cap 1824000, skin 41
+== default-128 (waited 75s, cap 3340800, skin 37)
+gen: 128 tokens in 13.56 s (9.36 tok/s)
+experts: hit 90.5% (37538/41463), read 15.46 GB, wait 2.90 s, evictions 12970, cache 2.95/2.95 GB
+expert misses: 5137; per miss: queued 2.173 ms, reading 1.161 ms; per wait: resume after data ready 0.069 ms (2334 waits); alloc+evict total 0.16 s
+speculative loads: 12005 issued, 5380 used by the next layer (44.8%)
+profile (131 tokens, ms/token): hc_mix 15.5 deltanet 17.2 attention 5.9 moe_router+shexp 1.9 experts 56.6 ple 3.6 head 6.9 | total 107.7
+gpu experts: 54.9% of routed experts ran on the GPU (share now 0.60, fixed), CPU waited 1.1 ms/token for it
+npu: DSP busy 10.7 ms/token in blocking calls (host saw 12.3), 16.5 ms/token in async packets
+   after: cap 2169600, skin 42
+== default-128 (waited 60s, cap 3340800, skin 39)
+gen: 128 tokens in 14.00 s (9.07 tok/s)
+experts: hit 90.8% (37633/41463), read 15.27 GB, wait 3.52 s, evictions 12796, cache 2.95/2.95 GB
+expert misses: 5242; per miss: queued 2.706 ms, reading 1.316 ms; per wait: resume after data ready 0.111 ms (2353 waits); alloc+evict total 0.18 s
+speculative loads: 11926 issued, 5344 used by the next layer (44.8%)
+profile (131 tokens, ms/token): hc_mix 15.9 deltanet 17.4 attention 6.1 moe_router+shexp 2.0 experts 62.8 ple 1.6 head 6.9 | total 112.7
+gpu experts: 54.8% of routed experts ran on the GPU (share now 0.60, fixed), CPU waited 1.7 ms/token for it
+npu: DSP busy 10.7 ms/token in blocking calls (host saw 12.2), 16.6 ms/token in async packets
+   after: cap 1593600, skin 43
+== default-256 (waited 60s, cap 3340800, skin 39)
+gen: 256 tokens in 33.02 s (7.72 tok/s)
+experts: hit 91.5% (75438/82423), read 29.35 GB, wait 5.54 s, evictions 27654, cache 2.95/2.95 GB
+expert misses: 8712; per miss: queued 1.807 ms, reading 1.347 ms; per wait: resume after data ready 0.087 ms (4185 waits); alloc+evict total 0.42 s
+speculative loads: 23629 issued, 10362 used by the next layer (43.9%)
+profile (259 tokens, ms/token): hc_mix 19.3 deltanet 18.9 attention 7.2 moe_router+shexp 2.5 experts 70.2 ple 3.1 head 7.5 | total 128.7
+gpu experts: 55.5% of routed experts ran on the GPU (share now 0.60, fixed), CPU waited 7.1 ms/token for it
+npu: DSP busy 11.2 ms/token in blocking calls (host saw 13.0), 17.4 ms/token in async packets
+   after: cap 1363200, skin 45
+== default-256 (waited 75s, cap 3340800, skin 39)
+gen: 256 tokens in 36.49 s (6.99 tok/s)
+experts: hit 91.3% (75277/82423), read 30.74 GB, wait 6.70 s, evictions 28799, cache 2.95/2.95 GB
+expert misses: 9101; per miss: queued 2.320 ms, reading 1.492 ms; per wait: resume after data ready 0.118 ms (4331 waits); alloc+evict total 0.44 s
+speculative loads: 24613 issued, 10870 used by the next layer (44.2%)
+profile (259 tokens, ms/token): hc_mix 20.7 deltanet 19.8 attention 7.6 moe_router+shexp 2.7 experts 81.8 ple 3.0 head 7.8 | total 143.5
+gpu experts: 55.2% of routed experts ran on the GPU (share now 0.60, fixed), CPU waited 11.4 ms/token for it
+npu: DSP busy 11.5 ms/token in blocking calls (host saw 13.4), 17.7 ms/token in async packets
+   after: cap 1363200, skin 45

@@ -1,0 +1,16 @@
+#version 450
+// y[r] = W[r] . x for one native matrix (address in ex[0].gate, n_mid rows of n_in columns)
+layout(local_size_x = LSX) in;
+layout(constant_id = 0) const int TYPE_W = 16;
+
+layout(std430, set = 0, binding = 1) readonly buffer X { vec4 xv[]; };
+layout(std430, set = 0, binding = 3) writeonly buffer Y { float y[]; };
+#define XA(i) xv[i]
+#include "iq_decode.glsl"
+
+void main() {
+    uint r = gl_GlobalInvocationID.x;
+    if (r >= pc.n_mid) return;
+    int nb = int(pc.n_in >> 8);
+    y[r] = row_dot(TYPE_W, ex[0].gate + uint64_t(r * uint(nb * block_bytes(TYPE_W))), nb, 0);
+}

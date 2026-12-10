@@ -1,0 +1,20 @@
+#version 450
+// h[e][r] = silu(gate_e[r] . x) * (up_e[r] . x) for the experts e0 .. e0+ne-1; one invocation per (expert, row)
+layout(local_size_x = LSX) in;
+layout(constant_id = 0) const int TYPE_GATE = 16;
+layout(constant_id = 1) const int TYPE_UP = 16;
+
+layout(std430, set = 0, binding = 1) readonly buffer X { vec4 xv[]; };
+layout(std430, set = 0, binding = 2) writeonly buffer H { float h[]; };
+#define XA(i) xv[i]
+#include "iq_decode.glsl"
+
+void main() {
+    uint gid = gl_GlobalInvocationID.x;
+    if (gid >= pc.ne * pc.n_mid) return;
+    uint e = pc.e0 + gid / pc.n_mid, r = gid % pc.n_mid;
+    int nb = int(pc.n_in >> 8);
+    float g = row_dot(TYPE_GATE, ex[e].gate + uint64_t(r * uint(nb * block_bytes(TYPE_GATE))), nb, 0);
+    float u = row_dot(TYPE_UP, ex[e].up + uint64_t(r * uint(nb * block_bytes(TYPE_UP))), nb, 0);
+    h[e * pc.n_mid + r] = g / (1.0 + exp(-g)) * u;
+}

@@ -1,0 +1,5 @@
+== cpu-only (start temp 44400)
+prompt: 18 tokens in 3.94 s (4.57 tok/s)
+gen: 64 tokens in 14.66 s (4.30 tok/s)
+profile (81 tokens, ms/token): hc_mix 23.9 deltanet 41.8 attention 14.3 moe_router+shexp 12.9 experts 111.9 ple 7.5 head 14.3 | total 226.6
+  deltanet ms/token: in-proj 24.1 conv+norm 2.1 recurrence 7.1 out-proj 7.5

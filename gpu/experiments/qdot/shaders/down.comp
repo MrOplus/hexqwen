@@ -1,0 +1,31 @@
+#version 450
+// y[r] (+)= sum over experts e0 .. e0+ne-1 of weight_e * (down_e[r] . h_e); one invocation per output row
+layout(local_size_x = LSX) in;
+layout(constant_id = 0) const int TYPE_DOWN = 16;
+
+layout(std430, set = 0, binding = 3) buffer Y { float y[]; };
+#ifdef HQ_Q
+layout(std430, set = 0, binding = 2) readonly buffer H { uvec4 hq[]; };
+#define XA(i) vec4(0.0)
+#define XQ(i) hq[i]
+#include "iq_decode.glsl"
+#include "iq_qdot.glsl"
+#define ROW_DOT(t, a, nb, e) qrow_dot(t, a, nb, int((e) * (pc.n_mid >> 5)) * XREC)
+#else
+layout(std430, set = 0, binding = 2) readonly buffer H { vec4 hv[]; };
+#define XA(i) hv[i]
+#include "iq_decode.glsl"
+#define ROW_DOT(t, a, nb, e) row_dot(t, a, nb, int((e) * (pc.n_mid >> 2)))
+#endif
+
+void main() {
+    uint r = gl_GlobalInvocationID.x;
+    if (r >= pc.n_out) return;
+    int nb = int(pc.n_mid >> 8);
+    uint64_t off = uint64_t(r * uint(nb * block_bytes(TYPE_DOWN)));
+    float acc = 0.0;
+    for (uint e = pc.e0; e < pc.e0 + pc.ne; e++)
+        acc += ex[e].weight * ROW_DOT(TYPE_DOWN, ex[e].down + off, nb, e);
+    if (pc.accum != 0u) acc += y[r];
+    y[r] = acc;
+}

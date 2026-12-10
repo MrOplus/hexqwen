@@ -1,0 +1,26 @@
+== cpu-only-A (start temp 48000)
+prompt: 18 tokens in 5.74 s (3.14 tok/s)
+gen: 128 tokens in 31.60 s (4.02 tok/s)
+profile (145 tokens, ms/token): hc_mix 24.4 deltanet 62.0 attention 20.2 moe_router+shexp 34.4 experts 88.5 ple 7.5 head 18.4 | total 255.5
+  deltanet ms/token: in-proj 27.2 conv+norm 3.9 recurrence 7.4 out-proj 8.8
+== npu-queue-A (start temp 50000)
+npu: dspqueue transport active
+npu: 79 tensors on the NPU, 1.34 GB of tiles
+prompt: 18 tokens in 4.54 s (3.96 tok/s)
+gen: 128 tokens in 27.20 s (4.67 tok/s)
+profile (145 tokens, ms/token): hc_mix 21.8 deltanet 44.8 attention 16.4 moe_router+shexp 31.9 experts 85.8 ple 7.3 head 9.2 | total 217.3
+  deltanet ms/token: in-proj 13.6 conv+norm 3.8 recurrence 7.2 out-proj 6.3
+npu: 11455 calls, 31.8 ms/token (402 us/call incl. quantize+RPC)
+== cpu-only-B (start temp 49000)
+prompt: 18 tokens in 4.86 s (3.70 tok/s)
+gen: 128 tokens in 30.52 s (4.16 tok/s)
+profile (145 tokens, ms/token): hc_mix 23.1 deltanet 60.9 attention 19.5 moe_router+shexp 32.8 experts 83.4 ple 5.1 head 18.1 | total 243.0
+  deltanet ms/token: in-proj 26.9 conv+norm 3.9 recurrence 7.2 out-proj 8.7
+== npu-queue-B (start temp 49680)
+npu: dspqueue transport active
+npu: 79 tensors on the NPU, 1.34 GB of tiles
+prompt: 18 tokens in 5.20 s (3.46 tok/s)
+gen: 128 tokens in 29.58 s (4.29 tok/s)
+profile (145 tokens, ms/token): hc_mix 24.6 deltanet 48.8 attention 17.8 moe_router+shexp 36.8 experts 93.1 ple 7.8 head 9.3 | total 238.2
+  deltanet ms/token: in-proj 14.0 conv+norm 4.3 recurrence 8.4 out-proj 6.4
+npu: 11455 calls, 31.9 ms/token (404 us/call incl. quantize+RPC)

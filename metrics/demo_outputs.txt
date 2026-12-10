@@ -1,0 +1,70 @@
+### What is the difference between a CPU, a GPU and an NPU? Answer in one short paragraph.
+prompt: 44 tokens in 7.32 s (6.01 tok/s)
+A CPU (Central Processing Unit) is a general-purpose processor designed to handle a wide variety of tasks sequentially, making it the "brain" of a computer. A GPU (Graphics Processing Unit) is specialized for parallel processing of many calculations at once, originally built for rendering graphics but now widely used in machine learning and scientific computing. An NPU (Neural Processing Unit) is a newer type of chip optimized specifically for AI workloads—particularly neural network inference—offering high efficiency and low power consumption for tasks like image recognition and natural language processing on edge devices. In short: the CPU is versatile, the GPU excels at parallel math, and the NPU is purpose-built for efficient AI operations.
+gen: 143 tokens in 26.11 s (5.44 tok/s)
+experts: hit 88.2% (52479/59520), read 6.94 GB, wait 5.77 s, evictions 3973, cache 3.00/3.00 GB
+npu: 14694 calls, 29.1 ms/token (368 us/call incl. quantize+RPC)
+
+### Write a Python function that checks whether a string is a palindrome, ignoring case and spaces.
+prompt: 41 tokens in 8.71 s (4.71 tok/s)
+# Python Palindrome Checker
+
+## Function
+
+```python
+def is_palindrome(s):
+    """
+    Check if a string is a palindrome, ignoring case and spaces.
+    
+    Args:
+        s: The string to check.
+    
+    Returns:
+        True if the string is a palindrome, False otherwise.
+    """
+    # Remove spaces and convert to lowercase
+    cleaned = s.replace(" ", "").lower()
+    # Compare the cleaned string with its reverse
+    return cleaned == cleaned[::-1]
+```
+
+## How It Works
+
+| Step | Operation | Example (`"Race Car"`) |
+|------|-----------|----------------------|
+| 1 | Remove spaces | `"RaceCar"` |
+| 2 | Convert to lowercase | `"racecar"` |
+| 3 | Reverse the string | `"racecar"` |
+| 4 | Compare | `"racecar" == "racecar"` → **True** |
+
+## Test Cases
+
+```python
+# Basic tests
+print(is_palindrome("racecar"))          # True
+print(is_palindrome("Race Car"))         # True  (spaces & case ignored)
+print(is_palindrome("A man a plan a canal Panama"))  # True
+print(is_palindrome("hello"))            # False
+print(is_palindrome("Hello World"))      # False
+print(is_palindrome(""))                 # True  (empty string)
+print
+gen: 300 tokens in 65.54 s (4.56 tok/s)
+experts: hit 84.9% (92363/108800), read 16.21 GB, wait 16.27 s, evictions 13419, cache 3.00/3.00 GB
+npu: 26860 calls, 29.5 ms/token (374 us/call incl. quantize+RPC)
+
+### A farmer has 17 sheep. All but 9 run away. How many sheep are left? Explain briefly.
+prompt: 47 tokens in 9.37 s (5.02 tok/s)
+**9 sheep are left.**
+
+"All but 9 run away" means 9 sheep did *not* run away — so 9 remain.
+gen: 31 tokens in 4.86 s (6.18 tok/s)
+experts: hit 80.8% (19914/24640), read 4.68 GB, wait 4.65 s, evictions 1704, cache 3.00/3.00 GB
+npu: 6083 calls, 27.1 ms/token (343 us/call incl. quantize+RPC)
+
+### Translate to French: The phone is running a thirty-five billion parameter model.
+prompt: 38 tokens in 7.07 s (5.37 tok/s)
+« Le téléphone exécute un modèle de trente-cinq milliards de paramètres. »
+gen: 17 tokens in 2.38 s (6.73 tok/s)
+experts: hit 77.9% (13469/17280), read 3.77 GB, wait 3.18 s, evictions 789, cache 3.00/3.00 GB
+npu: 4266 calls, 26.7 ms/token (338 us/call incl. quantize+RPC)
+

@@ -1,0 +1,32 @@
+Read the following notes carefully.
+
+In 1997, a night market in Oslo moved to a new street. It served about 80 people a day, and locals still talk about the owner there.
+In 2010, a night market in Nairobi opened. It served about 36 people a day, and locals still talk about the prices there.
+In 2019, a ferry service in Oslo renovated its building. It served about 73 people a day, and locals still talk about the owner there.
+Note for later: the access code for the storage room is PELICAN-42.
+In 1969, a small library in Busan celebrated its anniversary. It served about 69 people a day, and locals still talk about the owner there.
+In 1955, a bicycle repair shop in Lisbon moved to a new street. It served about 41 people a day, and locals still talk about the coffee there.
+In 2004, a chess club in Perth won a local award. It served about 53 people a day, and locals still talk about the windows there.
+In 1962, a small library in Leeds changed its name. It served about 7 people a day, and locals still talk about the music there.
+In 2005, a ferry service in Cusco hired new staff. It served about 83 people a day, and locals still talk about the view there.
+In 1994, a radio station in Tbilisi won a local award. It served about 71 people a day, and locals still talk about the prices there.
+In 1993, a night market in Tbilisi celebrated its anniversary. It served about 90 people a day, and locals still talk about the coffee there.
+In 1991, a night market in Perth moved to a new street. It served about 72 people a day, and locals still talk about the prices there.
+In 1986, a ferry service in Toronto hired new staff. It served about 18 people a day, and locals still talk about the coffee there.
+In 1994, a chess club in Cusco expanded. It served about 11 people a day, and locals still talk about the owner there.
+In 2004, a bakery in Krakow hired new staff. It served about 56 people a day, and locals still talk about the coffee there.
+In 1998, a night market in Osaka opened. It served about 78 people a day, and locals still talk about the view there.
+In 1954, a radio station in Perth celebrated its anniversary. It served about 42 people a day, and locals still talk about the coffee there.
+In 1975, a bicycle repair shop in Nairobi opened. It served about 55 people a day, and locals still talk about the view there.
+In 1993, a small library in Perth opened. It served about 43 people a day, and locals still talk about the view there.
+In 2008, a pottery studio in Krakow won a local award. It served about 69 people a day, and locals still talk about the owner there.
+In 2005, a night market in Toronto hired new staff. It served about 84 people a day, and locals still talk about the windows there.
+In 1983, a weather station in Oslo won a local award. It served about 69 people a day, and locals still talk about the view there.
+In 1990, a bakery in Accra won a local award. It served about 5 people a day, and locals still talk about the owner there.
+In 2009, a bakery in Krakow changed its name. It served about 48 people a day, and locals still talk about the windows there.
+In 2012, a night market in Seville hired new staff. It served about 5 people a day, and locals still talk about the prices there.
+In 1982, a bakery in Osaka changed its name. It served about 83 people a day, and locals still talk about the owner there.
+In 1972, a night market in Quito changed its name. It served about 49 people a day, and locals still talk about the music there.
+In 1988, a botanical garden in Accra hired new staff. It served about 51 people a day, and locals still talk about the coffee there.
+
+Question: what is the access code for the storage room? Answer with the code only.

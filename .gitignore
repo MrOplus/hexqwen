@@ -1,0 +1,14 @@
+# model weights (35 GB, download separately)
+models/
+*.gguf
+
+# build outputs, including the Hexagon SDK headers/libs copied out of the toolchain image
+build/
+
+# third-party text kept locally for reference
+docs/model/README_ista.md
+
+# scratch
+*.bak
+*.bin
+__pycache__/

@@ -1,0 +1,75 @@
+#version 450
+// h[e][r] = silu(gate_e[r] . x) * (up_e[r] . x) for the experts e0 .. e0+ne-1; one invocation per (expert, row).
+// HQ_Q: x is read as quantized records and h is written as quantized records (see iq_qdot.glsl); the 32 rows
+// of a record are 32 consecutive invocations of one workgroup (LSX must be a multiple of 32, n_mid of LSX).
+layout(local_size_x = LSX) in;
+layout(constant_id = 0) const int TYPE_GATE = 16;
+layout(constant_id = 1) const int TYPE_UP = 16;
+
+layout(std430, set = 0, binding = 1) readonly buffer X { vec4 xv[]; };
+#define XA(i) xv[i]
+#include "iq_decode.glsl"
+#ifdef HQ_Q
+layout(std430, set = 0, binding = 2) writeonly buffer H { uvec4 hq[]; };
+layout(std430, set = 0, binding = 6) readonly buffer XQB { uvec4 xq[]; };
+#define XQ(i) xq[i]
+#include "iq_qdot.glsl"
+#define ROW_DOT qrow_dot
+shared float sh[LSX];
+#else
+layout(std430, set = 0, binding = 2) writeonly buffer H { float h[]; };
+#define ROW_DOT row_dot
+#endif
+
+void main() {
+    uint gid = gl_GlobalInvocationID.x;
+#ifndef HQ_Q
+    if (gid >= pc.ne * pc.n_mid) return;
+#endif
+    uint e = pc.e0 + gid / pc.n_mid, r = gid % pc.n_mid;
+    int nb = int(pc.n_in >> 8);
+    float g = ROW_DOT(TYPE_GATE, ex[e].gate + uint64_t(r * uint(nb * block_bytes(TYPE_GATE))), nb, 0);
+    float u = ROW_DOT(TYPE_UP, ex[e].up + uint64_t(r * uint(nb * block_bytes(TYPE_UP))), nb, 0);
+    float hv = g / (1.0 + exp(-g)) * u;
+#ifdef HQ_Q
+    uint lid = gl_LocalInvocationID.x;
+    sh[lid] = hv;
+    memoryBarrierShared();
+    barrier();
+    if ((lid & 31u) == 0u) {  // this invocation writes the record of rows r .. r+31
+        float mx = 0.0;
+        for (uint i = 0u; i < 32u; i++) mx = max(mx, abs(sh[lid + i]));
+#if XBITS == 16
+        const float qmax = 32767.0;
+#else
+        const float qmax = 127.0;
+#endif
+        float inv = mx > 0.0 ? qmax / mx : 0.0;
+        uint o = (e * (pc.n_mid >> 5) + (r >> 5)) * uint(XREC);
+        vec4 s8 = vec4(0.0);
+        for (uint j = 0u; j < 2u; j++) {
+            uvec4 wh = uvec4(0u), wl = uvec4(0u);
+            for (uint w = 0u; w < 4u; w++) {
+                uint b = lid + 16u * j + 4u * w;
+                vec4 v = vec4(sh[b], sh[b + 1u], sh[b + 2u], sh[b + 3u]);
+                s8[2u * j + (w >> 1)] += (v.x + v.y) + (v.z + v.w);
+                ivec4 q = ivec4(round(v * inv));
+#if XBITS == 16
+                uvec4 qh = uvec4(q >> 8) & 255u, ql = uvec4(q) & 255u;
+                wl[w] = ql.x | (ql.y << 8) | (ql.z << 16) | (ql.w << 24);
+#else
+                uvec4 qh = uvec4(q) & 255u;
+#endif
+                wh[w] = qh.x | (qh.y << 8) | (qh.z << 16) | (qh.w << 24);
+            }
+            hq[o + j] = wh;
+            hq[o + 2u + j] = wl;
+        }
+        s8 *= 0.125;
+        hq[o + 4u] = floatBitsToUint(s8);
+        hq[o + 5u] = uvec4(floatBitsToUint(mx / qmax), floatBitsToUint((s8.x + s8.y) + (s8.z + s8.w)), 0u, 0u);
+    }
+#else
+    h[e * pc.n_mid + r] = hv;
+#endif
+}
